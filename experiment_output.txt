@@ -1,0 +1,58 @@
+## Randomisation
+SRM p = 0.33887923920748797
+city p = 0.4924894781041237
+signup_day -253.617 -256.569 p=0.009 smd=0.0255
+pre_orders 3.408 3.414 p=0.826 smd=-0.0021
+pre_spend 1961.779 1972.911 p=0.534 smd=-0.0061
+## Effects per assigned user (8 weeks)
+night_conversion: free=0.2153 control=0.2118 diff=0.0035 CI[-0.0043,0.0114] lift=1.67% CI[-2.07,5.40] p=0.377
+night_orders: free=0.7467 control=0.6501 diff=0.0966 CI[0.0670,0.1262] lift=14.85% CI[9.99,19.72] p=1.64e-10
+day_orders: free=3.4539 control=3.4213 diff=0.0326 CI[-0.0260,0.0912] lift=0.95% CI[-0.77,2.67] p=0.275
+all_orders: free=4.2006 control=4.0714 diff=0.1292 CI[0.0635,0.1949] lift=3.17% CI[1.54,4.81] p=0.000115
+night_margin_pre_store: free=27.8211 control=40.2984 diff=-12.4774 CI[-14.1554,-10.7993] lift=-30.96% CI[-34.36,-27.56] p=4.11e-48
+total_margin_pre_store: free=364.3706 control=371.8357 diff=-7.4650 CI[-13.7720,-1.1580] lift=-2.01% CI[-3.69,-0.33] p=0.0203
+## Per order (user-clustered delta method)
+night_aov: free=475.54 control=474.54 diff=0.99 CI[-4.21,6.19] p=0.708
+all_aov: free=558.59 control=558.15 diff=0.44 CI[-2.13,3.01] p=0.737
+night_margin_per_order_full: free=-32.86 control=-8.38 diff=-24.47 CI[-26.01,-22.94] p=2.3e-214
+## Novelty: night orders per user by week
+week1: free=0.1084 control=0.0794 diff=0.0290 CI[0.0222,0.0358] lift=36.57% CI[26.61,46.54] p=5.44e-17
+week2: free=0.1003 control=0.0789 diff=0.0214 CI[0.0149,0.0280] lift=27.19% CI[17.88,36.49] p=1.29e-10
+week3: free=0.0954 control=0.0851 diff=0.0103 CI[0.0037,0.0169] lift=12.05% CI[3.85,20.25] p=0.00233
+week4: free=0.0904 control=0.0790 diff=0.0114 CI[0.0051,0.0177] lift=14.42% CI[5.93,22.92] p=0.000378
+week5: free=0.0883 control=0.0801 diff=0.0082 CI[0.0019,0.0145] lift=10.19% CI[1.93,18.45] p=0.0112
+week6: free=0.0917 control=0.0815 diff=0.0102 CI[0.0038,0.0166] lift=12.51% CI[4.21,20.81] p=0.00174
+week7: free=0.0880 control=0.0819 diff=0.0061 CI[-0.0003,0.0125] lift=7.47% CI[-0.66,15.59] p=0.0619
+week8: free=0.0842 control=0.0843 diff=-0.0000 CI[-0.0063,0.0063] lift=-0.03% CI[-7.50,7.44] p=0.994
+slope difference (orders/user/week): -0.003374659660388613 p = 5.4779384612257187e-14
+## Habit: do night users order more by day? (descriptive difference-in-differences)
+adopters pre/post day orders per week 0.4317434210526316 0.42988960749330957
+non-adopters 0.4248910147735529 0.4296629026398644
+DiD -0.00662570142563349 p = 0.08889780166648434
+## Scenarios: night contribution over 8 weeks if everyone got one arm
+ALL control: orders/store-night=30.5 breakeven=37.1 total=-368,266 | free_delivery: orders/store-night=35.0 breakeven=61.7 total=-892,316
+Bengaluru control: orders/store-night=42.6 breakeven=37.2 total=75,430 | free_delivery: orders/store-night=47.2 breakeven=59.9 total=-109,314
+Mumbai control: orders/store-night=36.7 breakeven=37.1 total=-6,086 | free_delivery: orders/store-night=43.3 breakeven=63.1 total=-161,126
+Gurugram control: orders/store-night=21.1 breakeven=37.7 total=-226,502 | free_delivery: orders/store-night=25.7 breakeven=63.0 total=-304,977
+Hyderabad control: orders/store-night=21.5 breakeven=36.3 total=-210,871 | free_delivery: orders/store-night=23.7 breakeven=61.6 total=-316,978
+## Forecast: night orders, next 28 nights (weekday factor x damped recent trend)
+backtest (14 nights) daily MAPE 3.2%, bias -1.1%
+            Bengaluru  Gurugram  Hyderabad  Mumbai
+2026-11-23     1198.0     642.0      603.0  1130.0
+2026-11-30     1194.0     640.0      597.0  1139.0
+2026-12-07     1191.0     638.0      592.0  1145.0
+2026-12-14     1188.0     637.0      589.0  1149.0
+actual weekly
+city        Bengaluru  Gurugram  Hyderabad  Mumbai
+ts                                                
+2026-09-28       1387       642        697    1220
+2026-10-05       1302       687        649    1128
+2026-10-12       1316       686        656    1133
+2026-10-19       1221       657        608    1074
+2026-10-26       1230       632        614    1062
+2026-11-02       1217       654        629    1137
+2026-11-09       1174       662        623    1108
+2026-11-16       1223       619        585    1111
+## 2 night stores instead of 4 (control arm, assumes all demand is kept)
+Gurugram total=31098, demand needed to break even=89%
+Hyderabad total=46729, demand needed to break even=85%
